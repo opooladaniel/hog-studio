@@ -40,6 +40,7 @@ Filename: "{app}\Hog Studio.exe"; Description: "Open Hog Studio"; Flags: nowait 
 Type: filesandordirs; Name: "{%USERPROFILE}\HogStudio\models\kokoro"
 Type: filesandordirs; Name: "{%USERPROFILE}\HogStudio\models\director"
 Type: filesandordirs; Name: "{%USERPROFILE}\HogStudio\models\qwen-voices"
+Type: filesandordirs; Name: "{%USERPROFILE}\HogStudio\models\speakers"
 Type: dirifempty; Name: "{%USERPROFILE}\HogStudio\models"
 Type: files; Name: "{%USERPROFILE}\HogStudio\look.txt"
 Type: filesandordirs; Name: "{%USERPROFILE}\HogStudio\window"
@@ -70,6 +71,7 @@ begin
     DelTree(Place + '\models\kokoro', True, True, True);
     DelTree(Place + '\models\director', True, True, True);
     DelTree(Place + '\models\qwen-voices', True, True, True);
+    DelTree(Place + '\models\speakers', True, True, True);
     RemoveDir(Place + '\models');
   end;
 end;
