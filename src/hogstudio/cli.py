@@ -203,6 +203,10 @@ def make(args):
     if args.planner:
         p.data["planner"] = args.planner
     p.save()
+    if args.characters and not voices.english(p.data["voice"]):
+        sys.exit("Characters can have their own voices in English books only.")
+    if args.characters:
+        p.give_voices(True, {}, voices)
     todo = pick_chapters(args.chapters, p)
     def show(text, part=None, done=0, size=0, **_):
         text += f", {done / 1e6:,.0f} of {size / 1e6:,.0f} MB" if size else ""
@@ -210,6 +214,10 @@ def make(args):
     with HiddenWindow(server.url + "/draw") if p.look == "3d" and not args.no_video else nullcontext():
         for i, n in enumerate(todo, 1):
             print(f"[{i}/{len(todo)}] {p.chapter(n)['title']}")
+            if p.acted(voices) and p.talk(n) is None:
+                voices.who.fetch(show)
+                p.listen(n, voices.who, show)
+                voices.who.close()
             p.narrate(n, voices, show)
             if not args.no_video:
                 p.study(server.app.state.ai, show)
@@ -286,6 +294,7 @@ def main(argv=None):
     m.add_argument("--chapters", default="all", help="all, 3, 1-5 or 1,4,7-9 (default: every story chapter)")
     m.add_argument("--voice", help="see `hogstudio voices`")
     m.add_argument("--speed", type=float)
+    m.add_argument("--characters", action="store_true", help="give the characters their own voices (English books, downloads a model once)")
     m.add_argument("--look", choices=["3d", "2d"], help="how scenes are drawn (default: 3d)")
     m.add_argument("--no-video", action="store_true", help="audio and subtitles only")
     m.add_argument("--people", choices=["3d", "2d", "art"], help="3D figures, simple 2D figures, or detailed 2D figures (default: 3d)")

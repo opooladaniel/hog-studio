@@ -64,6 +64,16 @@ jobs:
           Write-Output "It took $([int]$t.TotalSeconds) seconds"; Get-Content "$env:USERPROFILE\HogStudio\models\qwen-voices\voice.log"
           if (Get-Process speech -ErrorAction SilentlyContinue) { Write-Output 'The voice was left running'; exit 1 }
           Copy-Item "$env:USERPROFILE\HogStudio\books\*\audio\ch003.mp3" windows-qwen.mp3
+      - name: Give the characters their own voices
+        shell: pwsh
+        run: |
+          Remove-Item "$env:USERPROFILE\HogStudio\models\speakers" -Recurse -ErrorAction SilentlyContinue
+          & "$env:LOCALAPPDATA\Programs\Hog Studio\hogstudio.exe" make examples\lantern-road.epub --chapters 2 --voice af_heart --characters --no-video | Select-Object -Last 2
+          if ($LASTEXITCODE) { exit 1 }
+          Get-ChildItem "$env:USERPROFILE\HogStudio\models\speakers"
+          Get-Content "$env:USERPROFILE\HogStudio\books\*\talk\ch002.json"
+          if (-not (Select-String -Path "$env:USERPROFILE\HogStudio\books\*\audio\ch002.json" -Pattern '"voice"')) { Write-Output 'Nobody got a voice'; exit 1 }
+          Copy-Item (Get-ChildItem "$env:USERPROFILE\HogStudio\books\*\audio\ch002.mp3")[-1] windows-characters.mp3
       - name: Uninstall and check nothing big is left
         shell: pwsh
         run: |
@@ -86,6 +96,7 @@ jobs:
             window.json*
             windows-sample.mp4
             windows-qwen.mp3
+            windows-characters.mp3
   mac:
     if: inputs.mac || startsWith(github.ref, 'refs/tags/v')     # Mac machines cost far more than the others while the repository is private
     runs-on: macos-15
@@ -113,6 +124,10 @@ jobs:
           cat ~/HogStudio/models/qwen-voices/voice.log
           if pgrep -f "speech worker"; then echo "The voice was left running"; exit 1; fi
           cp ~/HogStudio/books/*/audio/ch003.mp3 mac-qwen.mp3
+      - name: Give the characters their own voices
+        run: |
+          "dist/Hog Studio.app/Contents/MacOS/Hog Studio" make examples/lantern-road.epub --chapters 2 --voice af_heart --characters --no-video | tail -1
+          cat ~/HogStudio/books/*/talk/ch002.json; grep -q '"voice"' ~/HogStudio/books/*/audio/ch002.json
       - name: Pack it
         if: always()
         run: ditto -c -k --keepParent "dist/Hog Studio.app" HogStudio-Mac.zip

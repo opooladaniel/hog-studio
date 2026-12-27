@@ -195,8 +195,8 @@ def honest(story: dict, chapters: list[list[str]]) -> dict:
 _BEASTS = re.compile(r"\b(?:gryphon|griffin|turtle|tortoise|(?:dor)?mouse|rat|hare|rabbit|dodo|lion|lioness|tiger|bear|fox|badger|mole|toad|frog|owl|eagle|raven|caterpillar|lizard|cat|dog|wolf|horse|monkey|ape|dragon|goblin|troll|orc|ogre)\b", re.I)
 
 
-def gender(name: str, chapters: list[list[str]], lean: float = 2.2) -> str | None:
-    """Man or woman, when the words around a name leave little doubt. A lower `lean` settles for likely."""
+def gender(name: str, chapters: list[list[str]], lean: float = 2.2, least: int = 3) -> str | None:
+    """Man or woman, when the words around a name leave little doubt. A lower `lean` or `least` settles for likely."""
     if re.match(r"(?:Mrs|Ms|Miss|Lady|Queen|Princess|Countess|Aunt|Sister|Mother)\b", name):
         return "woman"
     if re.match(r"(?:Mr|Sir|Lord|King|Prince|Count|Uncle|Brother|Father)\b", name):
@@ -210,7 +210,7 @@ def gender(name: str, chapters: list[list[str]], lean: float = 2.2) -> str | Non
         she, he = she + woman, he + (not woman)
         if k > 400:
             break
-    return "woman" if she >= 3 and she > lean * he else "man" if he >= 3 and he > lean * she else None
+    return "woman" if she >= least and she > lean * he else "man" if he >= least and he > lean * she else None
 
 
 def beast(name: str, chapters: list[list[str]]) -> bool:

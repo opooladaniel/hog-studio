@@ -54,7 +54,7 @@ class Cast:
     @classmethod
     def of(cls, chapters: list[list[str]], most: int = 60) -> "Cast":
         found = brief.names(chapters, most)
-        return cls(found, {n: brief.gender(n, chapters) or brief.gender(n, chapters, 1.4) for n in found}, brief.teller(chapters))
+        return cls(found, {n: brief.gender(n, chapters) or brief.gender(n, chapters, 1.4) or brief.gender(n, chapters, 99, 1) for n in found}, brief.teller(chapters))
 
 
 # ------------------------------------------------------------------ the spoken parts

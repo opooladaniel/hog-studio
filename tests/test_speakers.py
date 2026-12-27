@@ -34,6 +34,10 @@ def test_people_are_followed_through_their_names_and_he_or_she():
     assert who[:3] == ["Mara", "Mara", "Tobias"] and who[3][2] == "woman"
 
 
+def test_a_short_book_needs_only_one_clear_she():
+    assert speakers.Cast.of([["“Hello,” said Mara. Mara called. Mara sat down. She waited."]]).sex == {"Mara": "woman"}
+
+
 def test_a_long_chapter_is_read_in_pieces():
     paras = PAGE * 80
     talks = speakers.quotes(paras)
