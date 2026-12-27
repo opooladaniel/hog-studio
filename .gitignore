@@ -16,3 +16,4 @@ dist/
 HogStudio/
 build/
 !src/hogstudio/web/voices/*.mp3
+!src/hogstudio/speakers.onnx

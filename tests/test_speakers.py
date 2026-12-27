@@ -122,3 +122,8 @@ def test_the_model_is_made_smaller_without_losing_much():
     recipe = json.loads((speakermodel.HERE / "speakers.json").read_text())
     ends = [p["at"] + p["length"] for p in recipe["parts"]]
     assert ends[-1] <= recipe["size"] and all(a <= p["at"] for a, p in zip(ends, recipe["parts"][1:]))
+
+
+def test_the_models_design_comes_with_the_app():
+    graph = speakermodel.HERE / "speakers.onnx"               # holds no weights, so it is small
+    assert 1_000_000 < graph.stat().st_size < 5_000_000
