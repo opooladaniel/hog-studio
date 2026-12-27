@@ -1,0 +1,327 @@
+[
+{
+"id": "submarine",
+"text": "The Kestrel went down past four hundred metres and the hull began to talk. Rivets ticked. Captain Moreau laid his palm against the bulkhead and listened. “She'll hold,” he told the young radioman. The red lamps swung over the dials, and somewhere aft a pipe began to sing.",
+"place": [
+"spaceship", "control_room"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "diner",
+"text": "The waitress refilled his coffee without being asked. It was two in the morning and the diner was empty except for Marcus and the jukebox. “You waiting on somebody?” she said. “Twenty years,” said Marcus. Rain slid down the window and turned the parking lot into a painting.",
+"place": [
+"tavern",
+"home"
+],
+"weather": [
+"rain"
+],
+"people": [
+2,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "courtroom",
+"text": "“All rise.” The judge swept in, and two hundred people stood under the painted ceiling. Counsellor Adebayo did not look at the jury. She looked at the empty chair where her witness should have been, and straightened her robe.",
+"place": [
+"hall",
+"office"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+3
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "heist-van",
+"text": "Nobody in the van spoke. Streetlights crossed their faces one after another. Dee drove with two fingers. In the back, Tolliver counted the bags again. “Still six,” he said. “Still being followed?” said Dee. He looked out of the rear window. “Still that too.”",
+"place": [
+"vehicle"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "arctic",
+"text": "The dogs would not go any further. Inge walked ahead of the sled, probing the ice with a pole, and the wind took the snow off the drifts and flung it in her teeth. There was no horizon. White went up into white.",
+"place": [
+"snow"
+],
+"weather": [
+"snow"
+],
+"people": [
+1,
+1
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "monastery-memory",
+"text": "He remembered the monastery garden best: the bees in the lavender, Brother Anselm asleep on the bench with a book on his face, and the long warm afternoon that never seemed to reach evening. He had been nine. He had been hiding from his Latin.",
+"place": [
+"garden"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "operating",
+"text": "“Clamp.” The nurse put it in Dr. Reyes's hand before the word was finished. The monitor stuttered. Under the white lights the boy on the table looked about twelve. “Come on,” said Reyes. “Come on, sweetheart. Not on my Thursday.”",
+"place": [
+"hospital"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+3
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "mermaid",
+"text": "Down here the light arrived tired. Sesha followed the reef to where the drowned bell lay on its side in the weed, and rapped on it with her knuckles. A moray looked out. “I'm looking for my sister,” said Sesha, and a silver string of bubbles climbed away toward the surface.",
+"place": [
+"underwater"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+1
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "heart-of-stone",
+"text": "His heart was a frozen lake, his mother used to say, and today Edmund could feel the ice of it as he sat by the parlour fire and read her letter. The clock on the mantel ticked. The candles had burned to stubs. He folded the page along its old creases and put it back in the desk.",
+"place": [
+"room"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+1
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "arena",
+"text": "The gate rattled up and the noise fell on him like a wall. Forty thousand people were screaming for somebody's blood and were not particular whose. Varro squinted across the hot sand of the arena. The other gladiator was already running.",
+"place": [
+"battlefield",
+"hall",
+"desert"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "mine",
+"text": "They had been digging since the bell. Old Tam's lamp showed nothing but wet rock and the backs of other men. Then his pick went through into air, and a cold breath came out of the hole. “Lads,” said Tam. “Lads, there's another tunnel. And it's not one of ours.”",
+"place": [
+"cave"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+3
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "rooftop-city",
+"text": "From the roof of the Halloran Building the traffic looked like two rivers, one red, one white. Ms. Okafor lit a cigarette and cupped it from the wind. “Fifty-one floors,” said the detective. “And nobody saw him fall.” “It's Friday night,” she said. “Nobody looks up.”",
+"place": [
+"city"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "soul-realm",
+"text": "There was no ground, but she stood on it. Lights the size of moons drifted past, each holding a voice. “This is the inside of you,” said the fox. “Most people never visit.” Mei touched one of the lights and heard herself laughing, aged four.",
+"place": [
+"void"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "pirate-harbour",
+"text": "Port Sorrow smelled of tar and oranges. The Magpie lay at anchor beyond the breakwater, sails furled. Nell sat on a bollard on the quay swinging her boots while gulls quarrelled over fish heads. “He said noon,” she told the parrot. The sun stood directly overhead and said nothing.",
+"place": [
+"sea"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+1
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "prairie",
+"text": "The wagon had lost its wheel eleven miles from anywhere. Grass ran to the sky on every side and moved like something breathing. Ma set the baby down in the shade of the axle. Thunder walked along the edge of the world, and the first fat drops hit the dust.",
+"place": [
+"farm",
+"desert"
+],
+"weather": [
+"rain"
+],
+"people": [
+1,
+2
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+},
+{
+"id": "wizard-lecture",
+"text": "“The first law of thaumaturgy,” said Professor Quill, chalking it on the board in letters of green fire, “is do not lick it.” Sixty apprentices wrote this down. Hob, in the third row, stopped licking it. Morning sun came slanting through the high windows of the academy.",
+"place": [
+"school"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+3
+],
+"time": [
+"night",
+"dawn",
+"day",
+"dusk"
+]
+}
+]

@@ -1,0 +1,136 @@
+name: Build the app
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: Also build the Mac app
+        type: boolean
+        default: false
+permissions:
+  contents: write
+env:
+  PYTHONUTF8: "1"
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --group build --python 3.12
+      - run: uv run --group build pyinstaller packaging/hogstudio.spec --noconfirm
+      - name: Make the installer
+        run: |
+          VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/hogstudio/__init__.py | tr -d '\r')
+          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          [ -f "$ISCC" ] || choco install innosetup -y --no-progress
+          MSYS2_ARG_CONV_EXCL='*' "$ISCC" "/DVersion=$VERSION" packaging/windows.iss
+      - name: Install it like a person would
+        shell: pwsh
+        run: |
+          Start-Process dist\HogStudio-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/MERGETASKS=lookformodels' -Wait
+          if (-not (Test-Path "$env:USERPROFILE\HogStudio\look.txt")) { Write-Output 'The box for existing models did nothing'; exit 1 }
+          Get-ChildItem "$env:LOCALAPPDATA\Programs\Hog Studio"
+      - name: Go through the whole app in its real window
+        shell: pwsh
+        run: |
+          # A computer with a broken FFmpeg shortcut, like the ones some package managers leave behind
+          $broken = "$env:RUNNER_TEMP\broken"; New-Item -ItemType Directory -Force $broken | Out-Null
+          Copy-Item "$env:SystemRoot\System32\where.exe" "$broken\ffmpeg.exe"
+          $env:PATH = "$broken;$env:PATH"; $env:HOGSTUDIO_TEST_BOOK = "$PWD\examples\lantern-road.epub"
+          Remove-Item "$env:USERPROFILE\HogStudio\look.txt"
+          $p = Start-Process "$env:LOCALAPPDATA\Programs\Hog Studio\Hog Studio.exe" -ArgumentList '--self-test','window.json' -PassThru
+          if (-not $p.WaitForExit(3600000)) { $p.Kill(); Write-Output 'It did not close in time' }
+          Get-Content "$env:USERPROFILE\HogStudio\log.txt" -ErrorAction SilentlyContinue
+          Get-Content window.json
+          if (-not (Get-Content window.json | ConvertFrom-Json).ok) { exit 1 }
+      - name: Make a chapter from EPUB to video
+        shell: pwsh
+        run: |
+          & "$env:LOCALAPPDATA\Programs\Hog Studio\hogstudio.exe" make examples\lantern-road.epub --chapters 3 --planner small --people art | Select-Object -Last 3
+          if ($LASTEXITCODE) { exit 1 }
+          if (Get-Process llama-server -ErrorAction SilentlyContinue) { Write-Output 'The scene AI was left running'; exit 1 }
+          Copy-Item "$env:USERPROFILE\HogStudio\books\*\video\ch003.mp4" windows-sample.mp4
+          Get-Content "$env:USERPROFILE\HogStudio\books\*\ai\ch003.json"
+      - name: Read a chapter with a Qwen voice
+        shell: pwsh
+        run: |
+          $t = Measure-Command { & "$env:LOCALAPPDATA\Programs\Hog Studio\hogstudio.exe" make examples\lantern-road.epub --chapters 3 --voice speech:ryan --no-video | Select-Object -Last 1 | Out-Default }
+          if ($LASTEXITCODE) { exit 1 }
+          Write-Output "It took $([int]$t.TotalSeconds) seconds"; Get-Content "$env:USERPROFILE\HogStudio\models\qwen-voices\voice.log"
+          if (Get-Process speech -ErrorAction SilentlyContinue) { Write-Output 'The voice was left running'; exit 1 }
+          Copy-Item "$env:USERPROFILE\HogStudio\books\*\audio\ch003.mp3" windows-qwen.mp3
+      - name: Uninstall and check nothing big is left
+        shell: pwsh
+        run: |
+          # Pretend the person moved the studio's files next to models of their own
+          $other = "$env:RUNNER_TEMP\Other drive"; New-Item -ItemType Directory -Force "$other\models\mine","$other\HogStudio\models\director","$other\HogStudio\models\mine" | Out-Null
+          "x" > "$other\models\mine\keep.txt"; "x" > "$other\HogStudio\models\mine\keep.txt"; "x" > "$other\HogStudio\models\director\old.txt"
+          [IO.File]::WriteAllText("$env:USERPROFILE\HogStudio\folder.txt", "$other\HogStudio")
+          Start-Process "$env:LOCALAPPDATA\Programs\Hog Studio\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
+          Start-Sleep 5
+          if (Test-Path "$env:LOCALAPPDATA\Programs\Hog Studio\Hog Studio.exe") { exit 1 }
+          if (Test-Path "$env:USERPROFILE\HogStudio\models") { exit 1 }
+          if (Test-Path "$other\HogStudio\models\director") { Write-Output 'Downloads were left in the chosen folder'; exit 1 }
+          if (-not ((Test-Path "$other\models\mine\keep.txt") -and (Test-Path "$other\HogStudio\models\mine\keep.txt"))) { Write-Output 'It deleted files that are not ours'; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows
+          path: |
+            dist/HogStudio-Setup.exe
+            window.json*
+            windows-sample.mp4
+            windows-qwen.mp3
+  mac:
+    if: inputs.mac || startsWith(github.ref, 'refs/tags/v')     # Mac machines cost far more than the others while the repository is private
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --group build --python 3.12
+      - run: uv run --group build pyinstaller packaging/hogstudio.spec --noconfirm
+      - name: Go through the whole app in its real window
+        run: |
+          mkdir broken; printf '#!/bin/sh\nexit 1\n' > broken/ffmpeg; chmod +x broken/ffmpeg
+          export PATH="$PWD/broken:$PATH" HOGSTUDIO_TEST_BOOK="$PWD/examples/lantern-road.epub"
+          "dist/Hog Studio.app/Contents/MacOS/Hog Studio" --self-test window.json &
+          for i in $(seq 1800); do [ -f window.json ] && break; sleep 2; done
+          cat window.json; grep -q '"ok": true' window.json
+      - name: Make a chapter with the scene AI
+        run: |
+          uv run hogstudio make examples/lantern-road.epub --chapters 3 --planner small --people art | tail -3
+          cat ~/HogStudio/books/*/ai/ch003.json
+          if pgrep -f director/llama; then echo "The scene AI was left running"; exit 1; fi
+          cp ~/HogStudio/books/*/video/ch003.mp4 mac-sample.mp4
+      - name: Read a chapter with a Qwen voice
+        run: |
+          time "dist/Hog Studio.app/Contents/MacOS/Hog Studio" make examples/lantern-road.epub --chapters 3 --voice speech:ryan --no-video | tail -1
+          cat ~/HogStudio/models/qwen-voices/voice.log
+          if pgrep -f "speech worker"; then echo "The voice was left running"; exit 1; fi
+          cp ~/HogStudio/books/*/audio/ch003.mp3 mac-qwen.mp3
+      - name: Pack it
+        if: always()
+        run: ditto -c -k --keepParent "dist/Hog Studio.app" HogStudio-Mac.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac
+          path: |
+            HogStudio-Mac.zip
+            window.json*
+            mac-sample.mp4
+            mac-qwen.mp3
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+      - run: gh release create "$GITHUB_REF_NAME" windows/HogStudio-Setup.exe mac/HogStudio-Mac.zip --repo "$GITHUB_REPOSITORY" --prerelease --title "Hog Studio ${GITHUB_REF_NAME#v}" --notes "Windows - run HogStudio-Setup.exe. Mac (Apple silicon) - unzip HogStudio-Mac.zip."
+        env:
+          GH_TOKEN: ${{ github.token }}

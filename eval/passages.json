@@ -1,0 +1,463 @@
+[
+{
+"id": "office-sea",
+"genre": "modern",
+"text": "Priya drowned in a sea of paperwork. Her desk was an island, the printer a distant storm, and the fluorescent lights hummed over forty identical cubicles.\n“The Henderson report,” said Mark, leaning over the partition. “By noon.”\n“It is eleven fifty,” she said.\nHe looked at the clock, then at the mountain of folders, and walked away.",
+"place": [
+"office"
+],
+"time": [
+"day"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+]
+},
+{
+"id": "fantasy-forest-of-spears",
+"genre": "fantasy",
+"text": "A forest of spears rose from the hill, and beneath it ten thousand men waited in the mud. Commander Ysolde rode along the front rank with her visor up.\n“They outnumber us,” said her captain.\n“They usually do,” she said. The horns sounded. Across the field the enemy line began to move, slowly at first, and arrows darkened the noon sky.",
+"place": [
+"battlefield"
+],
+"time": [
+"day"
+],
+"weather": [
+"clear",
+"embers"
+],
+"people": [
+2,
+3
+]
+},
+{
+"id": "space-ship",
+"genre": "scifi",
+"text": "The Meridian dropped out of the jump with every alarm screaming. Lieutenant Okoro slid into the pilot's seat and killed the noise.\n“Report,” said the captain behind her.\n“We're short. Six light-hours from the station.” Red light washed over the consoles. On the forward screen there was nothing but stars, and one of them was moving.",
+"place": [
+"spaceship"
+],
+"time": [
+"night",
+"day"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+3
+]
+},
+{
+"id": "alien-surface",
+"genre": "scifi",
+"text": "Tam stepped off the ladder and the dust puffed up around his boots and simply stayed there. No air to pull it down in any hurry. The ringed planet filled a third of the black sky. Behind him the lander ticked as it cooled.\n“Base, I'm on the surface,” he said to nobody, because the radio had died an hour ago.",
+"place": [
+"space"
+],
+"time": [
+"night",
+"day"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+1
+]
+},
+{
+"id": "apartment",
+"genre": "romance",
+"text": "It was past midnight when Lena finally heard the key in the lock. She muted the television. The city glittered below the apartment window, twenty floors down.\nJonah stood in the kitchen doorway, soaked to the skin, holding a pizza box like a peace offering.\n“You remembered,” she said.\n“I forgot,” he said. “And then I ran.”",
+"place": [
+"home"
+],
+"time": [
+"night"
+],
+"weather": [
+"rain",
+"clear"
+],
+"people": [
+2,
+2
+]
+},
+{
+"id": "tavern",
+"genre": "fantasy",
+"text": "The Gilded Eel was packed to the rafters. Ale slopped, a fiddler sawed at something that might once have been a tune, and smoke hung under the beams.\nDorn slid onto the bench across from the hooded woman.\n“You're late,” she said, and pushed a map between the mugs. Outside, somebody was singing about the sea. Dorn had never seen the sea.",
+"place": [
+"tavern"
+],
+"time": [
+"night",
+"dusk"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+3
+]
+},
+{
+"id": "western",
+"genre": "western",
+"text": "The sun stood straight up over Dry Creek and there was no creek. Heat shook the horizon. Cal's horse had stopped sweating, which was worse than sweating. He led it on through the scrub and the white sand, one hand on the empty canteen, and tried not to think about rivers.",
+"place": [
+"desert"
+],
+"time": [
+"day"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+1
+]
+},
+{
+"id": "ww2-trench",
+"genre": "war",
+"text": "Snow had filled the trench to the knee. Private Kessler broke the ice on his canteen with the butt of his rifle and passed it to the boy beside him, who was sixteen and had said so by accident.\nFar off, a gun coughed. They both looked up at the grey dawn and waited for the sound to arrive.",
+"place": [
+"battlefield"
+],
+"time": [
+"dawn"
+],
+"weather": [
+"snow"
+],
+"people": [
+2,
+2
+]
+},
+{
+"id": "dungeon-litrpg",
+"genre": "litrpg",
+"text": "[You have entered: The Drowned Warren, Floor 3.]\nWater dripped from the low stone ceiling. Kai raised his torch and the skeletons along the wall raised their heads.\n[Skeletal Guard, Level 14] x6\n“That's a lot of sixes,” he muttered. He backed toward the iron door, which had, of course, already closed.",
+"place": [
+"dungeon"
+],
+"time": [
+"night",
+"day",
+"dusk",
+"dawn"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+1
+]
+},
+{
+"id": "graveyard",
+"genre": "horror",
+"text": "The fog came in off the marsh and lay down among the headstones. Agnes found her brother's name by touch. The earth in front of it was soft, and turned, and it had been turned from below.\nBehind her, the cemetery gate creaked shut. The church clock struck three in the morning.",
+"place": [
+"graveyard"
+],
+"time": [
+"night"
+],
+"weather": [
+"fog"
+],
+"people": [
+1,
+1
+]
+},
+{
+"id": "farm",
+"genre": "literary",
+"text": "By five the whole valley was gold. My father stood at the edge of the barley with his hat in his hand, the way other men stand in church. The barn doors were open. A tractor ticked somewhere.\n“It'll go tomorrow,” he said. “All of it.”\nThe sun sat down on the hill, red as a coal, and we watched it go.",
+"place": [
+"farm"
+],
+"time": [
+"dusk"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+]
+},
+{
+"id": "ship-deck-storm",
+"genre": "adventure",
+"text": "The wave took the bosun and the wheel together. Captain Rusk lashed himself to the mizzen and screamed for the topsail to come down. Rain drove flat across the deck. Lightning showed him the men, twelve of them, crawling; and then the dark again, and the sound of the mast beginning to go.",
+"place": [
+"ship_deck"
+],
+"time": [
+"night",
+"day"
+],
+"weather": [
+"rain"
+],
+"people": [
+1,
+3
+]
+},
+{
+"id": "throne",
+"genre": "fantasy",
+"text": "Every banner in the great hall hung perfectly still. The Empress did not rise from her throne.\n“You come from the mountains,” she said, “with snow on your boots, to tell me my army is lost?”\nThe messenger kept his forehead to the marble. Torches hissed along the pillars. Nobody breathed.",
+"place": [
+"hall"
+],
+"time": [
+"night",
+"day",
+"dusk",
+"dawn"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+]
+},
+{
+"id": "swamp",
+"genre": "fantasy",
+"text": "There was no path, only places that were slightly less water. Ibb tested each one with her staff. Dead trees leaned out of the black pools, bearded with moss, and a green mist crept between them.\n“Something is following us,” whispered the frog on her shoulder.\n“Something has been following us since noon,” said Ibb. “It is dusk now. It must be very patient.”",
+"place": [
+"swamp"
+],
+"time": [
+"dusk"
+],
+"weather": [
+"fog"
+],
+"people": [
+1,
+2
+]
+},
+{
+"id": "city-night-chase",
+"genre": "cyberpunk",
+"text": "Neon ran in the gutters. Juno vaulted the noodle cart and hit the street running, the drone whining forty feet behind her. Advertisements the size of buildings turned their enormous faces to watch.\n“Left,” said the voice in her ear. She went left, into the rain and the crowd and the red light.",
+"place": [
+"city"
+],
+"time": [
+"night"
+],
+"weather": [
+"rain"
+],
+"people": [
+1,
+2
+]
+},
+{
+"id": "cave-dragon",
+"genre": "fantasy",
+"text": "The tunnel opened, and opened, and went on opening, until Pell's lantern lit nothing at all. Then the far wall blinked.\n“Oh,” said the dragon, in a voice like a landslide thinking. “A visitor.” Gold slid and chimed beneath its claws. Crystals the size of houses caught the light and threw it back in pieces.",
+"place": [
+"cave"
+],
+"time": [
+"night",
+"day",
+"dusk",
+"dawn"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+2
+],
+"props": [
+"dragon",
+"treasure"
+]
+},
+{
+"id": "ruins-jungle",
+"genre": "adventure",
+"text": "The temple had been swallowed whole. Roots as thick as pillars gripped the fallen columns, and the steps were green with a thousand years of rain. Dr. Amara Singh brushed the vines from a carved face taller than she was.\n“Nobody has stood here since before Rome,” she said. Morning light came down in bars through the broken roof.",
+"place": [
+"ruins"
+],
+"time": [
+"dawn",
+"day"
+],
+"weather": [
+"clear"
+],
+"people": [
+1,
+1
+]
+},
+{
+"id": "snow-mountain",
+"genre": "adventure",
+"text": "At eight thousand metres you do not climb, you negotiate. Tenzin kicked a step into the ice, breathed four times, kicked another. The summit ridge smoked with blown snow. Below him the clouds were a white floor, and the noon sun gave light and no warmth whatsoever.",
+"place": [
+"mountains",
+"snow"
+],
+"time": [
+"day"
+],
+"weather": [
+"snow",
+"clear"
+],
+"people": [
+1,
+1
+]
+},
+{
+"id": "flashback-beach",
+"genre": "literary",
+"text": "In the hospital they had told him to think of somewhere he was happy. So he thought of the beach at Carrow: the long evening light, the tide going out, his daughter running ahead with a bucket.\n“Papa, look!” she shouted, and held up a shell. The sun was almost down. He could feel the wet sand between his toes.",
+"place": [
+"sea"
+],
+"time": [
+"dusk"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+]
+},
+{
+"id": "cultivation-peak",
+"genre": "xianxia",
+"text": "Elder Han sat cross-legged at the edge of the Ninth Peak, where the clouds broke against the stone like surf. A sea of clouds, the disciples called it.\n“Again,” he said.\nWei Lin drew her sword. The blade hummed, and blue light gathered along its edge as the sun rose behind her.",
+"place": [
+"mountains"
+],
+"time": [
+"dawn"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+2
+]
+},
+{
+"id": "village-market",
+"genre": "fantasy",
+"text": "Market day in Low Tarrow meant cheese, geese and gossip. Stalls crowded the cobbles between the crooked houses, and Old Bettany was already shouting about her turnips.\n“Has anyone seen my grandson?” asked the baker. Nobody had. The morning was bright, and it did not seem important yet.",
+"place": [
+"village"
+],
+"time": [
+"dawn",
+"day"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+3
+]
+},
+{
+"id": "school",
+"genre": "ya",
+"text": "Mr. Doyle's chalk squeaked. Thirty heads bent over thirty worksheets. In the back row, Sam was setting fire to his eraser without using a match.\n“Samuel,” said Mr. Doyle, not turning around.\nThe little flame went out. Outside the classroom window a perfectly ordinary Tuesday went on being ordinary.",
+"place": [
+"school"
+],
+"time": [
+"day"
+],
+"weather": [
+"clear"
+],
+"people": [
+2,
+3
+]
+},
+{
+"id": "cottage-storm",
+"genre": "fairy tale",
+"text": "The witch's kitchen smelled of thyme and lightning. Rain beat at the shutters. A cauldron muttered over the fire, and a cat the colour of soot sat on the only good chair.\n“Sit,” said the witch.\n“There is a cat on the chair,” said the prince.\n“Then stand,” said the witch.",
+"place": [
+"room"
+],
+"time": [
+"night",
+"day",
+"dusk"
+],
+"weather": [
+"rain"
+],
+"people": [
+2,
+2
+],
+"props": [
+"cauldron"
+]
+},
+{
+"id": "castle-siege",
+"genre": "fantasy",
+"text": "From the ridge they could see all of Harrowgate: the white walls, the five towers, the banners snapping in the wind. Smoke stood up from the lower gate.\n“We are too late,” said Bram.\n“We are exactly on time,” said Ilse, and turned her horse down toward the burning castle as the sun went under.",
+"place": [
+"castle"
+],
+"time": [
+"dusk"
+],
+"weather": [
+"embers",
+"clear"
+],
+"people": [
+2,
+2
+]
+}
+]

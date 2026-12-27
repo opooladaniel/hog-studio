@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hog Studio</title>
+<link rel="stylesheet" href="/web/style.css">
+<link rel="icon" href="/web/logo.png">
+</head>
+<body>
+<header>
+  <button id="home" class="brand" type="button"><img src="/web/logo.png" alt="">Hog Studio</button>
+  <p id="crumb"></p>
+</header>
+<main id="main"></main>
+<footer id="work" hidden>
+  <div class="work-text"><strong id="work-title"></strong><span id="work-text" role="status"></span></div>
+  <progress id="work-bar" max="1"></progress>
+  <button id="work-see" type="button">See progress</button>
+  <button id="stop" type="button">Stop</button>
+</footer>
+<div id="toast" role="alert" hidden></div>
+<script src="/web/app.js"></script>
+<script src="/web/work.js"></script>
+<script src="/web/look.js"></script>
+<script src="/web/book.js"></script>
+</body>
+</html>

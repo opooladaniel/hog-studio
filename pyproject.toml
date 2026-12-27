@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hog-studio"
+description = "Turn an EPUB into text, narration and pixel-art video. Free, open source, and on your own computer."
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "src/hogstudio/fonts/OFL.txt", "src/hogstudio/fonts/OFL-Atkinson.txt", "src/hogstudio/web/three/LICENSE.txt", "src/hogstudio/web/three/models/LICENSES.txt"]
+requires-python = ">=3.10,<3.14"
+authors = [{ name = "Daniel Opoola" }]
+dynamic = ["version"]
+keywords = ["epub", "audiobook", "text-to-speech", "tts", "video", "pixel-art"]
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "python-multipart>=0.0.18",
+  "numpy>=1.26",
+  "pillow>=10.3",
+  "imageio-ffmpeg>=0.5",
+  "kokoro-onnx>=0.6,<0.7",
+  "tokenizers>=0.21,<1",
+  "pywebview>=5.3; sys_platform == 'win32' or sys_platform == 'darwin'",
+]
+
+[project.optional-dependencies]
+qwen = ["faster-qwen3-tts>=0.3"]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+build = ["pyinstaller>=6.11"]
+
+[project.scripts]
+hogstudio = "hogstudio.cli:run"
+
+[tool.hatch.version]
+path = "src/hogstudio/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hogstudio"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "examples"]

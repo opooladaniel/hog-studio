@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+dist/
+.pytest_cache/
+# Never commit books, voices, narration or video
+*.epub
+!examples/lantern-road.epub
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.onnx
+*.bin
+.env*
+HogStudio/
+build/
+!src/hogstudio/web/voices/*.mp3

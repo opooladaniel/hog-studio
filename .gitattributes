@@ -1,0 +1,2 @@
+*.sh text eol=lf
+src/hogstudio/web/three/three.*.js linguist-vendored
